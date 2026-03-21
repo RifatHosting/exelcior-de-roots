@@ -1,26 +1,20 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
+import { HashRouter, Routes, Route } from 'react-router-dom';
+import { AppProvider } from '@/context/AppContext';
+import { Home } from '@/pages/Home';
+import { Admin } from '@/pages/Admin';
+import './App.css';
 
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Layout from './components/Layout';
-import Landing from './pages/Landing';
-import Dashboard from './pages/Dashboard';
-import AdminDashboard from './pages/AdminDashboard';
-import ProjectDetails from './pages/ProjectDetails';
-
-export default function App() {
+function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<Landing />} />
-          <Route path="dashboard" element={<Dashboard />} />
-          <Route path="admin" element={<AdminDashboard />} />
-          <Route path="project/:id" element={<ProjectDetails />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <AppProvider>
+      <HashRouter>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/admin" element={<Admin />} />
+        </Routes>
+      </HashRouter>
+    </AppProvider>
   );
 }
+
+export default App;
